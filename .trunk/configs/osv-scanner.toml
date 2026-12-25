@@ -1,0 +1,13 @@
+# Time-bounded exemptions for dev-toolchain deps where the patched major is not yet
+# compatible with ESLint's minimatch import (makeRe). Revisit when eslint@config-array
+# supports minimatch 11+.
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2026-06-25
+reason = "https://github.com/advisories/GHSA-c859-jr93-m5j4 — minimatch 10.2.6 override (ESLint 10 config-array); minimatch 11 breaks eslint (makeRe export). Dev-only glob paths."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2026-06-25
+reason = "https://github.com/advisories/GHSA-g3hv-75wg-m249 — same minimatch 10.2.6 pin for ESLint toolchain; not used on attacker-controlled patterns at runtime."
