@@ -17,16 +17,6 @@ runtimes:
     - python@3.14.4
 # This is the section where you manage your linters. (https://docs.trunk.io/check/configuration)
 lint:
-  ignore:
-    # osv-scanner.toml IgnoredVulns are not applied by Trunk's SARIF pipeline; lockfile
-    # findings are tracked via overrides, minimumReleaseAge, and Anchore SBOM scan in CI.
-    - linters: [osv-scanner]
-      paths: [pnpm-lock.yaml]
-  definitions:
-    - name: osv-scanner
-      commands:
-        - name: scan
-          run: osv-scanner --lockfile=${target} --format json --config=.trunk/configs/osv-scanner.toml
   disabled:
     - checkov
     - trufflehog

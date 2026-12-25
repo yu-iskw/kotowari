@@ -21,50 +21,74 @@ allowBuilds:
 # Migrated from package.json#pnpm (pnpm 11 no longer reads that field)
 # Allow urgent patched versions blocked by the 7-day quarantine.
 minimumReleaseAgeExclude:
-  - brace-expansion@5.1.6
+  - brace-expansion@5.0.12
   - nanoid@3.3.18
-  - tar@8.2.1
-  - hono@4.13.28
-  - minimatch@10.2.6
-  - browserslist@4.30.0
-  - vite@8.4.6
-  - rolldown@1.6.0
-  - electron-to-chromium@1.5.513
-  - node-releases@2.0.70
-  - '@hono/node-server@2.2.0'
-  - '@isaacs/nonrecursive-glob-match@1.1.11'
-  - '@oxc-project/types@0.164.0'
-  - '@rolldown/binding-android-arm64@1.6.0'
-  - '@rolldown/binding-android-arm-eabi@1.6.0'
-  - '@rolldown/binding-darwin-arm64@1.6.0'
-  - '@rolldown/binding-darwin-x64@1.6.0'
-  - '@rolldown/binding-freebsd-x64@1.6.0'
-  - '@rolldown/binding-linux-arm64-gnu@1.6.0'
-  - '@rolldown/binding-linux-arm64-musl@1.6.0'
-  - '@rolldown/binding-linux-arm-gnueabihf@1.6.0'
-  - '@rolldown/binding-linux-ppc64-gnu@1.6.0'
-  - '@rolldown/binding-linux-s390x-gnu@1.6.0'
-  - '@rolldown/binding-linux-x64-gnu@1.6.0'
-  - '@rolldown/binding-linux-x64-musl@1.6.0'
-  - '@rolldown/binding-openharmony-arm64@1.6.0'
-  - '@rolldown/binding-wasm32-wasi@1.6.0'
-  - '@rolldown/binding-win32-arm64-msvc@1.6.0'
-  - '@rolldown/binding-win32-x64-msvc@1.6.0'
+  - vitest
+  - '@vitest/coverage-v8'
+  - '@vitest/mocker'
+  - browserslist
+  - node-releases
+  - baseline-browser-mapping
+  - smol-toml
+  - source-map-js
+  - vite
+  - '@isaacs/nonrecursive-glob-match'
+  - cross-spawn
+  - minimatch
+  - semver
+  - tar
+  - hono
+  - '@hono/node-server'
+  - '@modelcontextprotocol/server'
+  - '@modelcontextprotocol/node'
+  - zod
+  - rolldown
+  - electron-to-chromium
+  - '@oxc-project/types'
+  - knip
+  - formatly
+  - globster
+  - oxc-parser
+  - oxc-resolver
+  - unbash
+  - '@rolldown/binding-android-arm64'
+  - '@rolldown/binding-android-arm-eabi'
+  - '@rolldown/binding-darwin-arm64'
+  - '@rolldown/binding-darwin-x64'
+  - '@rolldown/binding-freebsd-x64'
+  - '@rolldown/binding-linux-arm64-gnu'
+  - '@rolldown/binding-linux-arm64-musl'
+  - '@rolldown/binding-linux-arm-gnueabihf'
+  - '@rolldown/binding-linux-ppc64-gnu'
+  - '@rolldown/binding-linux-s390x-gnu'
+  - '@rolldown/binding-linux-x64-gnu'
+  - '@rolldown/binding-linux-x64-musl'
+  - '@rolldown/binding-openharmony-arm64'
+  - '@rolldown/binding-wasm32-wasi'
+  - '@rolldown/binding-win32-arm64-msvc'
+  - '@rolldown/binding-win32-x64-msvc'
 
 overrides:
-  # node-tar: multiple 2025–2026 GHSAs; 8.2.1+ on the 8.x line
+  # GHSA-p498-v437-472g fixed in 0.16.8+
+  '@humanfs/node': 0.16.8
+  # GHSA-w5vr-8v7q-w6rv fixed in 2.11.0+
+  baseline-browser-mapping: 2.11.0
+  # GHSA-r292-9mhp-454m fixed in 7.5.21+; multiple 2025–2026 GHSAs on 8.x
   tar: 8.2.1
-  # GHSA-qhr7/q2hr/6j4f fixed in 5.1.x
-  brace-expansion: 5.1.6
+  # GHSA-6j4f-fj2g-mc7p / GHSA-q2hr-2g5m-vwhr / GHSA-qhr7-859c-m2p7 fixed in 5.0.10+
+  brace-expansion: 5.0.12
   # GHSA-2v37-7h3g-55p8 fixed in the 3.x line in 3.3.18+
   nanoid: 3.3.18
+  # GHSA-73wf-gq98-2v4g / GHSA-c83g-rgw3-j3cx fixed in 4.28.7+
+  browserslist: 4.29.4
+  smol-toml: 1.9.1
+  # GHSA-68fv-2mgg-jv7q fixed in 1.2.2+
+  source-map-js: 1.2.2
+  cross-spawn: 8.0.0
+  minimatch: 11.0.23
+  semver: 7.8.6
   hono: 4.13.28
   '@hono/node-server': 2.2.0
-  cross-spawn: 8.0.0
-  smol-toml: 1.9.1
-  source-map-js: 1.3.0
   zod: 4.6.7
-  minimatch: 10.2.6
-  browserslist: 4.30.0
   '@modelcontextprotocol/server': 2.6.0
   '@modelcontextprotocol/node': 2.1.3
